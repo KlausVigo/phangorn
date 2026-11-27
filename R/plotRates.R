@@ -91,7 +91,7 @@ plotRates.modelTest <- function(obj, substitution = NULL, model = NULL,
   }
   l <- length(model)
   if(is.null(col)){
-    if(l==1) col="blue"
+    if(l==1) col <- "blue"
     else col <- hcl.colors(l, "Set 2")
   }
   col <- rep(col, length.out = l)
