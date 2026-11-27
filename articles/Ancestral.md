@@ -322,12 +322,12 @@ reversible models.
     ## [1] phangorn_3.0.0.1 ape_5.8-1       
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] sass_0.4.10         future_1.82.0       generics_0.1.4     
+    ##  [1] sass_0.5.0          future_1.82.0       generics_0.1.4     
     ##  [4] lattice_0.23-1      listenv_1.1.0       digest_0.6.39      
     ##  [7] magrittr_2.0.5      evaluate_1.0.5      grid_4.6.2         
     ## [10] RColorBrewer_1.1-3  fastmap_1.2.0       jsonlite_2.0.0     
     ## [13] Matrix_1.7-6        backports_1.5.1     scales_1.4.0       
-    ## [16] codetools_0.2-20    textshaping_1.0.5   jquerylib_0.1.4    
+    ## [16] codetools_0.2-20    textshaping_1.1.0   jquerylib_0.1.4    
     ## [19] cli_3.6.6           rlang_1.3.0         parallelly_1.50.0  
     ## [22] future.apply_1.21.0 withr_3.0.3         cachem_1.1.0       
     ## [25] yaml_2.3.12         otel_0.3.0          tools_4.6.2        
@@ -338,7 +338,7 @@ reversible models.
     ## [40] pkgconfig_2.0.3     desc_1.4.3          pillar_1.11.1      
     ## [43] pkgdown_2.2.1       progressr_1.1.0     bslib_0.12.0       
     ## [46] gtable_0.3.6        glue_1.8.1          Rcpp_1.1.2         
-    ## [49] systemfonts_1.3.3   tidyselect_1.2.1    tibble_3.3.1       
+    ## [49] systemfonts_1.3.4   tidyselect_1.2.1    tibble_3.3.1       
     ## [52] xfun_0.62           knitr_1.52          farver_2.1.2       
     ## [55] htmltools_0.5.9     nlme_3.1-171        igraph_2.3.4       
     ## [58] labeling_0.4.3      rmarkdown_2.32      compiler_4.6.2     

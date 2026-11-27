@@ -195,23 +195,23 @@ fitGTR
     ##  (expected number of substituions per site)
     ## Minimal tree length: 3.315 
     ##  (observed substitutions per site)
-    ## Proportion of invariant sites: 0.008018 
+    ## Proportion of invariant sites: 0.008019 
     ## Model of rate heterogeneity: Discrete gamma model
     ## Number of rate categories: 4 
     ## Shape parameter: 3.174 
     ##     Rate Proportion
-    ## 1 0.0000   0.008018
+    ## 1 0.0000   0.008019
     ## 2 0.4055   0.247995
     ## 3 0.7467   0.247995
     ## 4 1.0920   0.247995
     ## 5 1.7881   0.247995
     ## 
     ## Rates:
-    ## a <-> c : 0.6987 
-    ## a <-> g : 71.63 
-    ## a <-> t : 0.5847 
-    ## c <-> g : 0.004662 
-    ## c <-> t : 25.1 
+    ## a <-> c : 0.6982 
+    ## a <-> g : 71.61 
+    ## a <-> t : 0.5849 
+    ## c <-> g : 0.00466 
+    ## c <-> t : 25.09 
     ## g <-> t : 1 
     ## 
     ## Base frequencies:  
@@ -374,13 +374,13 @@ away.
     ## loaded via a namespace (and not attached):
     ##  [1] Matrix_1.7-6        future.apply_1.21.0 jsonlite_2.0.0     
     ##  [4] compiler_4.6.2      Rcpp_1.1.2          parallel_4.6.2     
-    ##  [7] jquerylib_0.1.4     globals_0.20.0      systemfonts_1.3.3  
-    ## [10] textshaping_1.0.5   yaml_2.3.12         fastmap_1.2.0      
+    ##  [7] jquerylib_0.1.4     globals_0.20.0      systemfonts_1.3.4  
+    ## [10] textshaping_1.1.0   yaml_2.3.12         fastmap_1.2.0      
     ## [13] lattice_0.23-1      R6_2.6.1            generics_0.1.4     
     ## [16] igraph_2.3.4        knitr_1.52          htmlwidgets_1.6.4  
     ## [19] backports_1.5.1     checkmate_2.3.4     desc_1.4.3         
     ## [22] bslib_0.12.0        rlang_1.3.0         cachem_1.1.0       
-    ## [25] xfun_0.62           fs_2.1.0            sass_0.4.10        
+    ## [25] xfun_0.62           fs_2.1.0            sass_0.5.0         
     ## [28] otel_0.3.0          cli_3.6.6           progressr_1.1.0    
     ## [31] pkgdown_2.2.1       magrittr_2.0.5      digest_0.6.39      
     ## [34] grid_4.6.2          lifecycle_1.0.5     nlme_3.1-171       
