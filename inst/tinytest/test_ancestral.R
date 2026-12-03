@@ -18,6 +18,15 @@ expect_equal(nrow(dna_df), 2 * (Ntip(tree) + Nnode(tree)))
 anc_acctran <- anc_pars(tree, dna, type="ACCTRAN")
 expect_inherits(anc_acctran, "ancestral")
 
+# ACCTRAN for a tree with only two internal nodes, i.e. exactly one edge
+# leads to an internal node
+tree_one <- read.tree(text = "((t1:1,t2:1):1,t3:1);")
+dat_one <- phyDat(c(t1 = "a", t2 = "a", t3 = "t"), type = "USER",
+                  levels = c("a", "t"))
+anc_one <- anc_pars(tree_one, dat_one, type = "ACCTRAN")
+expect_inherits(anc_one, "ancestral")
+expect_equal(unname(unlist(anc_one$prob)), c(0.5, 0.5, 1, 0))
+
 
 
 
