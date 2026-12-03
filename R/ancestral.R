@@ -331,11 +331,16 @@ ptree <- function(tree, data, acctran=TRUE, return = "prob", tips=FALSE, ...) {
   m <- max(edge)
   nNode <- Nnode(tree)
   nTip <- Ntip(tree)
-  f <- init_fitch(data, FALSE, FALSE, m=2L)
-  f$traverse(edge)
-  tmp <- reorder(tree)$edge
-  tmp <- tmp[tmp[,2]>Ntip(tree), , drop=FALSE]
-  if(length(tmp)>0 && acctran)f$acctran_traverse(tmp)
+  # the bit-parallel traversal assumes a binary tree
+  nary <- !is.binary(tree)
+  if(nary) anc_sets <- ptree_nary(tree, data, acctran)
+  else {
+    f <- init_fitch(data, FALSE, FALSE, m=2L)
+    f$traverse(edge)
+    tmp <- reorder(tree)$edge
+    tmp <- tmp[tmp[,2]>Ntip(tree), , drop=FALSE]
+    if(length(tmp)>0 && acctran)f$acctran_traverse(tmp)
+  }
   res <- res_state <- vector("list", nNode)
   res <- vector("list", m)
   att$names <- c(tree$tip.label, tree$node.label) #makeAncNodeLabel(tree, ...)
@@ -346,7 +351,8 @@ ptree <- function(tree, data, acctran=TRUE, return = "prob", tips=FALSE, ...) {
   contrast <- att$contrast
   for(i in seq_len(nTip)) res[[i]] <- contrast[data[[i]], , drop=FALSE]
   for(i in seq_len(nNode)) {
-    res[[i+nTip]] <- f$getAnc(i+nTip)[seq_len(nr), , drop=FALSE]
+    if(nary) res[[i+nTip]] <- anc_sets[[i]]
+    else res[[i+nTip]] <- f$getAnc(i+nTip)[seq_len(nr), , drop=FALSE]
   }
   res <- lapply(res, fun)
   attributes(res) <- att
@@ -357,6 +363,38 @@ ptree <- function(tree, data, acctran=TRUE, return = "prob", tips=FALSE, ...) {
   res_state <- highest_state(res)
   attributes(res_state) <-  attributes(res)
   res_state
+}
+
+
+# Fitch-Hartigan state sets for trees which are not binary: the states of a
+# node are those present in most of its children. ACCTRAN: going from the root
+# to the tips a node keeps only the states shared with its parent, if there are
+# any. Same result as the bit-parallel code for binary trees.
+# tree in postorder, data in the order of tree$tip.label, returns for each
+# internal node a matrix with nr rows and nc columns of 0 / 1.
+ptree_nary <- function(tree, data, acctran=TRUE){
+  contrast <- attr(data, "contrast")
+  nTip <- Ntip(tree)
+  edge <- tree$edge
+  sets <- vector("list", max(edge))
+  for(i in seq_len(nTip)) sets[[i]] <- contrast[data[[i]], , drop=FALSE] > 0
+  for(i in unique(edge[,1])){
+    child <- edge[edge[,1] == i, 2]
+    cnt <- Reduce("+", lapply(child, function(k) sets[[k]] * 1L))
+    sets[[i]] <- cnt == apply(cnt, 1, max)
+  }
+  if(acctran){
+    edge <- reorder(tree)$edge
+    for(i in seq_len(nrow(edge))){
+      p <- edge[i, 1]
+      k <- edge[i, 2]
+      if(k <= nTip) next
+      inter <- sets[[k]] & sets[[p]]
+      ok <- rowSums(inter) > 0
+      sets[[k]][ok, ] <- inter[ok, ]
+    }
+  }
+  lapply(seq_len(Nnode(tree)), function(i) sets[[nTip + i]] * 1)
 }
 
 
