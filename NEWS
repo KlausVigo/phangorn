@@ -72,6 +72,10 @@ BUG FIXES
 
     o update.pml can now properly updates site.rate
 
+    o ancestral.pars / anc_pars with type = "ACCTRAN" no longer fail for a tree
+
+      with only two internal nodes (e.g. ((a,b),c)).
+
     o fix degree of freedom for free rate models
 
     o ancestral.pml / anc_pml now use scale internally and are numerical
@@ -83,6 +87,12 @@ BUG FIXES
     o optim.pml roots the tree, if the tree has only two tips
 
     o fixing some bugs in edge cases for ancestral reconstruction
+
+    o ancestral.pars / anc_pars with type = "ACCTRAN" and "POSTORDER" now give a
+
+      most parsimonious reconstruction for trees which are not binary (before
+
+      some nodes were reconstructed from the children of other nodes).
 
 
 
