@@ -203,23 +203,23 @@ sessionInfo()
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] future_1.82.0    phangorn_3.0.0.1 ape_5.8-1       
+    ## [1] future_1.83.0    phangorn_3.0.0.1 ape_5.8-1       
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] Matrix_1.7-6        future.apply_1.21.0 jsonlite_2.0.0     
     ##  [4] compiler_4.6.2      Rcpp_1.1.2          parallel_4.6.2     
-    ##  [7] jquerylib_0.1.4     globals_0.20.0      systemfonts_1.3.4  
+    ##  [7] jquerylib_0.1.4     globals_0.20.0      systemfonts_1.3.6  
     ## [10] textshaping_1.1.0   yaml_2.3.12         fastmap_1.2.0      
     ## [13] lattice_0.23-1      R6_2.6.1            generics_0.1.4     
     ## [16] igraph_2.3.4        knitr_1.52          htmlwidgets_1.6.4  
     ## [19] backports_1.5.1     checkmate_2.3.4     desc_1.4.3         
     ## [22] osqp_1.0.0          bslib_0.12.0        rlang_1.3.0        
-    ## [25] cachem_1.1.0        xfun_0.62           S7_1.0.0           
+    ## [25] cachem_1.1.0        xfun_0.63           S7_1.0.1           
     ## [28] fs_2.1.0            sass_0.5.0          otel_0.3.0         
     ## [31] cli_3.6.6           progressr_1.1.0     pkgdown_2.2.1      
     ## [34] magrittr_2.0.5      digest_0.6.39       grid_4.6.2         
     ## [37] lifecycle_1.0.5     nlme_3.1-171        evaluate_1.0.5     
-    ## [40] listenv_1.1.0       codetools_0.2-20    ragg_1.5.2         
+    ## [40] listenv_1.1.0       codetools_0.2-20    ragg_1.6.0         
     ## [43] parallelly_1.50.0   rmarkdown_2.32      pkgconfig_2.0.3    
     ## [46] tools_4.6.2         htmltools_0.5.9
 

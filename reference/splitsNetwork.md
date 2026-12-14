@@ -50,8 +50,16 @@ L2 constraints.
 
 ## References
 
-Efron, Hastie, Johnstone and Tibshirani (2004) Least Angle Regression
-(with discussion) *Annals of Statistics* **32(2)**, 407–499
+Efron B, Hastie T, Johnstone I, Tibshirani R (2004). “Least angle
+regression.” *The Annals of Statistics*, **32**(2), 407 – 499.
+[doi:10.1214/009053604000000067](https://doi.org/10.1214/009053604000000067)
+.
+
+Zou H, Hastie T (2005). “Regularization and Variable Selection Via the
+Elastic Net.” *Journal of the Royal Statistical Society Series B:
+Statistical Methodology*, **67**(2), 301-320.
+[doi:10.1111/j.1467-9868.2005.00503.x](https://doi.org/10.1111/j.1467-9868.2005.00503.x)
+.
 
 K. P. Schliep (2009). Some Applications of statistical phylogenetics
 (PhD Thesis)
