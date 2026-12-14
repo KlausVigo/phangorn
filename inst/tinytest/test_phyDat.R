@@ -160,5 +160,5 @@ expect_equal(chloroplast, gap_as_ambiguous(chloroplast))
 # check latag2n.phyDat
 x <- phyDat(matrix(c("-", "A", "G", "-", "T", "C"), 2, 3))
 y <- latag2n.phyDat(x)
-expect_true(baseFreq(x, all=T)["n"] < baseFreq(y, all=T)["n"])
+expect_true(baseFreq(x, all = TRUE)["n"] < baseFreq(y, all = TRUE)["n"])
 expect_inherits(y, "phyDat")

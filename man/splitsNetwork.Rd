@@ -48,9 +48,7 @@ write.nexus.splits(fit)
 
 }
 \references{
-Efron, Hastie, Johnstone and Tibshirani (2004) Least Angle
-Regression (with discussion) \emph{Annals of Statistics} \bold{32(2)},
-407--499
+\bibshow{*, Efron2004, Zou2005}
 
 K. P. Schliep (2009). Some Applications of statistical phylogenetics (PhD
 Thesis)

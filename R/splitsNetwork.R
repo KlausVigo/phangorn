@@ -24,12 +24,12 @@
 #' @seealso \code{\link[phangorn]{distanceHadamard}},
 #' \code{\link[phangorn]{designTree}} \code{\link[phangorn]{consensusNet}},
 #' \code{\link[phangorn]{plot.networx}}
-#' @references Efron, Hastie, Johnstone and Tibshirani (2004) Least Angle
-#' Regression (with discussion) \emph{Annals of Statistics} \bold{32(2)},
-#' 407--499
+#' @references
+#' \bibshow{*, Efron2004, Zou2005}
 #'
 #' K. P. Schliep (2009). Some Applications of statistical phylogenetics (PhD
 #' Thesis)
+#'
 #' @keywords cluster
 #' @importFrom Matrix sparseMatrix
 ## @importFrom quadprog solve.QP
