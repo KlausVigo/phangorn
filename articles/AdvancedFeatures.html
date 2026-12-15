@@ -68,7 +68,7 @@ Iris Bardel-Kahr</h4>
 Graz<br><a class="author_email" href="mailto:#"></a><a href="mailto:klaus.schliep@gmail.com" class="email">klaus.schliep@gmail.com</a>
       </address>
                   
-            <h4 data-toc-skip class="date">2026-12-14</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/KlausVigo/phangorn/blob/main/vignettes/AdvancedFeatures.Rmd" class="external-link"><code>vignettes/AdvancedFeatures.Rmd</code></a></small>
       <div class="d-none name"><code>AdvancedFeatures.Rmd</code></div>
@@ -245,10 +245,10 @@ transition matrices with pml.</p>
 directly in the <code>optim.pml</code> function (e.g. “JC69”, “HKY”,
 “GTR” to name a few). Table 2 lists all the available nucleotide models,
 which can estimated directly in <code>optim.pml</code>. For amino acids
-several transition matrices are available (“WAG”, “JTT”, “LG”,
-“Dayhoff”, “cpREV”, “mtmam”, “mtArt”, “MtZoa”, “mtREV24”, “VT”,“RtREV”,
-“HIVw”, “HIVb”, “FLU”, “Blosum62”, “Dayhoff_DCMut” and “JTT-DCMut”) or
-can be estimated with <code>optim.pml</code>. For example <span class="citation">Mathews et al. (2010)</span> used this function to
+several transition matrices are available (“WAG” <span class="citation">(Whelan and Goldman 2001)</span>, “JTT” <span class="citation">(Jones et al. 1992)</span>, “LG” <span class="citation">(Le and Gascuel 2008)</span>, “Dayhoff” <span class="citation">(Dayhoff et al. 1978)</span>, “cpREV” <span class="citation">(Adachi et al. 2000)</span>, “mtmam” <span class="citation">(Yang and Nielsen 1998)</span>, “mtArt” <span class="citation">(Abascal et al. 2007)</span>, “MtZoa” <span class="citation">(Rota-Stabelli et al. 2009)</span>, “mtREV24” <span class="citation">(Adachi and Hasegawa 1996)</span>, “VT” <span class="citation">(Müller and Vingron 2000)</span>,“RtREV”, “HIVw” <span class="citation">(Nickle et al. 2007)</span>, “HIVb” <span class="citation">(Nickle et al. 2007)</span>, “FLU” <span class="citation">(Dang et al. 2010)</span>, “Blosum62”<span class="citation">(Henikoff and Henikoff 1992)</span>, “Dayhoff_DCMut”
+<span class="citation">(Kosiol and Goldman 2005)</span> and “JTT-DCMut”
+<span class="citation">(Kosiol and Goldman 2005)</span>) or can be
+estimated with <code>optim.pml</code>. For example <span class="citation">Mathews et al. (2010)</span> used this function to
 estimate a phytochrome amino acid transition matrix.</p>
 <p>We will now show how to estimate a rate matrix with different
 transition
@@ -357,12 +357,21 @@ correspond to
 in equation (1)</p>
 <table class="table">
 <caption>Tab 2. DNA models available in phangorn.</caption>
+<colgroup>
+<col width="10%">
+<col width="10%">
+<col width="10%">
+<col width="34%">
+<col width="7%">
+<col width="26%">
+</colgroup>
 <thead><tr class="header">
 <th>model</th>
 <th>optQ</th>
 <th>optBf</th>
 <th>subs</th>
 <th>df</th>
+<th>Reference</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -371,6 +380,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 0, 0, 0, 0, 0)</annotation></semantics></math></td>
 <td>0</td>
+<td><span class="citation">Jukes and Cantor (1969)</span></td>
 </tr>
 <tr class="even">
 <td>F81</td>
@@ -378,6 +388,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 0, 0, 0, 0, 0)</annotation></semantics></math></td>
 <td>3</td>
+<td><span class="citation">Felsenstein (1981)</span></td>
 </tr>
 <tr class="odd">
 <td>K80</td>
@@ -385,6 +396,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 0, 0, 1, 0)</annotation></semantics></math></td>
 <td>1</td>
+<td><span class="citation">Kimura (1980)</span></td>
 </tr>
 <tr class="even">
 <td>HKY</td>
@@ -392,6 +404,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 0, 0, 1, 0)</annotation></semantics></math></td>
 <td>4</td>
+<td><span class="citation">Hasegawa et al. (1985)</span></td>
 </tr>
 <tr class="odd">
 <td>TrNe</td>
@@ -399,6 +412,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 0, 0, 2, 0)</annotation></semantics></math></td>
 <td>2</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TrN</td>
@@ -406,6 +420,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 0, 0, 2, 0)</annotation></semantics></math></td>
 <td>5</td>
+<td><span class="citation">Tamura and Nei (1993)</span></td>
 </tr>
 <tr class="odd">
 <td>TPM1</td>
@@ -413,6 +428,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 2, 2, 1, 0)</annotation></semantics></math></td>
 <td>2</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>K81</td>
@@ -420,6 +436,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 2, 2, 1, 0)</annotation></semantics></math></td>
 <td>2</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TPM1u</td>
@@ -427,6 +444,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 2, 2, 1, 0)</annotation></semantics></math></td>
 <td>5</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TPM2</td>
@@ -434,6 +452,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 1, 0, 2, 0)</annotation></semantics></math></td>
 <td>2</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TPM2u</td>
@@ -441,6 +460,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 1, 0, 2, 0)</annotation></semantics></math></td>
 <td>5</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TPM3</td>
@@ -448,6 +468,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 0, 1, 2, 0)</annotation></semantics></math></td>
 <td>2</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TPM3u</td>
@@ -455,6 +476,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 0, 1, 2, 0)</annotation></semantics></math></td>
 <td>5</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TIM1e</td>
@@ -462,6 +484,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 2, 2, 3, 0)</annotation></semantics></math></td>
 <td>3</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TIM1</td>
@@ -469,6 +492,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(0, 1, 2, 2, 3, 0)</annotation></semantics></math></td>
 <td>6</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TIM2e</td>
@@ -476,6 +500,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 1, 0, 3, 0)</annotation></semantics></math></td>
 <td>3</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TIM2</td>
@@ -483,6 +508,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 1, 0, 3, 0)</annotation></semantics></math></td>
 <td>6</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TIM3e</td>
@@ -490,6 +516,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 0, 1, 3, 0)</annotation></semantics></math></td>
 <td>3</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TIM3</td>
@@ -497,6 +524,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 0, 1, 3, 0)</annotation></semantics></math></td>
 <td>6</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>TVMe</td>
@@ -504,6 +532,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 3, 4, 2, 0)</annotation></semantics></math></td>
 <td>4</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>TVM</td>
@@ -511,6 +540,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 3, 4, 2, 0)</annotation></semantics></math></td>
 <td>7</td>
+<td></td>
 </tr>
 <tr class="even">
 <td>SYM</td>
@@ -518,6 +548,7 @@ in equation (1)</p>
 <td>FALSE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 3, 4, 5, 0)</annotation></semantics></math></td>
 <td>5</td>
+<td><span class="citation">Zharkikh (1994)</span></td>
 </tr>
 <tr class="odd">
 <td>GTR</td>
@@ -525,6 +556,7 @@ in equation (1)</p>
 <td>TRUE</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(1, 2, 3, 4, 5, 0)</annotation></semantics></math></td>
 <td>8</td>
+<td><span class="citation">Tavaré (1986)</span></td>
 </tr>
 </tbody>
 </table>
@@ -713,7 +745,7 @@ positive selection.</li>
 <span><span class="co">## 3 0.5227 0.3617 0.1156 4.849</span></span></code></pre>
 <p>Currently the choice of site models is limited to the three models
 mentioned above and are no branch models implemented so far.</p>
-<p>We can identify sites under positive selection using the Na"ive
+<p>We can identify sites under positive selection using the Na”ive
 empirical Bayes (NEB) method of <span class="citation">Yang and Nielsen
 (1998)</span>:
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>ω</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>ω</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>h</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>ω</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>p</mi><mi>j</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
@@ -827,25 +859,111 @@ option to <code>optBf=TRUE</code> in <code>optim.pml</code>.</p>
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Abascal2007" class="csl-entry">
+Abascal, Federico, David Posada, and Rafael Zardoya. 2007. <span>“MtArt:
+A New Model of Amino Acid Replacement for Arthropoda.”</span>
+<em>Molecular Biology and Evolution</em> 24 (1): 1–5.
+</div>
+<div id="ref-Adachi1996" class="csl-entry">
+Adachi, Jun, and Masami Hasegawa. 1996. <span>“Model of Amino Acid
+Substitution in Proteins Encoded by Mitochondrial DNA.”</span>
+<em>Journal of Molecular Evolution</em> 42 (4): 459–68.
+</div>
+<div id="ref-Adachi2000" class="csl-entry">
+Adachi, Jun, Peter J Waddell, William Martin, and Masami Hasegawa. 2000.
+<span>“Plastid Genome Phylogeny and a Model of Amino Acid Substitution
+for Proteins Encoded by Chloroplast DNA.”</span> <em>Journal of
+Molecular Evolution</em> 50 (4): 348–58.
+</div>
 <div id="ref-Bielawski2005" class="csl-entry">
 Bielawski, Joseph P., and Ziheng Yang. 2005. <span>“Maximum Likelihood
 Methods for Detecting Adaptive Protein Evolution.”</span> In
 <em>Statistical Methods in Molecular Evolution</em>. Springer New York.
 <a href="https://doi.org/10.1007/0-387-27733-1_5" class="external-link">https://doi.org/10.1007/0-387-27733-1_5</a>.
 </div>
+<div id="ref-Dang2010" class="csl-entry">
+Dang, Cuong Cao, Quang Si Le, Olivier Gascuel, and Vinh Sy Le. 2010.
+<span>“FLU, an Amino Acid Substitution Model for Influenza
+Proteins.”</span> <em>BMC Evolutionary Biology</em> 10 (1): 99.
+</div>
+<div id="ref-Dayhoff1978" class="csl-entry">
+Dayhoff, Margaret, R Schwartz, and B Orcutt. 1978. <span>“A Model of
+Evolutionary Change in Proteins.”</span> <em>Atlas of Protein Sequence
+and Structure</em> 5: 345–52.
+</div>
+<div id="ref-Felsenstein1981" class="csl-entry">
+Felsenstein, Joseph. 1981. <span>“Evolutionary Trees from DNA Sequences:
+A Maxumum Likelihood Approach.”</span> <em>Journal of Molecular
+Evolution</em> 17: 368–76.
+</div>
+<div id="ref-HKY" class="csl-entry">
+Hasegawa, Masami, Hirohisa Kishino, and Taka-aki Yano. 1985.
+<span>“<span class="nocase">Dating of the human-ape splitting by a
+molecular clock of mitochondrial DNA</span>.”</span> <em>Journal of
+Molecular Evolution</em> 22 (2): 160–74. <a href="https://doi.org/10.1007/BF02101694" class="external-link">https://doi.org/10.1007/BF02101694</a>.
+</div>
+<div id="ref-Henikoff1992" class="csl-entry">
+Henikoff, Steven, and Jorja G Henikoff. 1992. <span>“Amino Acid
+Substitution Matrices from Protein Blocks.”</span> <em>Proceedings of
+the National Academy of Sciences</em> 89 (22): 10915–19.
+</div>
+<div id="ref-Jones1992" class="csl-entry">
+Jones, David T, William R Taylor, and Janet M Thornton. 1992. <span>“The
+Rapid Generation of Mutation Data Matrices from Protein
+Sequences.”</span> <em>Bioinformatics</em> 8 (3): 275–82.
+</div>
 <div id="ref-Jukes1969" class="csl-entry">
 Jukes, Thomas H., and Charles R. Cantor. 1969. <span>“{CHAPTER} 24 -
 Evolution of Protein Molecules.”</span> In <em>Mammalian Protein
 Metabolism</em>, edited by H. N. Munro. Academic Press.
+</div>
+<div id="ref-K80" class="csl-entry">
+Kimura, Motoo. 1980. <span>“A Simple Method for Estimating Evolutionary
+Rates of Base Substitutions Through Comparative Studies of Nucleotide
+Sequences.”</span> <em>Journal of Molecular Evolution</em> 16 (2):
+111–20.
+</div>
+<div id="ref-Kosiol2005" class="csl-entry">
+Kosiol, Carolin, and Nick Goldman. 2005. <span>“Different Versions of
+the Dayhoff Rate Matrix.”</span> <em>Molecular Biology and
+Evolution</em> 22 (2): 193–99. <a href="https://doi.org/10.1093/molbev/msi005" class="external-link">https://doi.org/10.1093/molbev/msi005</a>.
+</div>
+<div id="ref-Le2008" class="csl-entry">
+Le, Si Quang, and Olivier Gascuel. 2008. <span>“An Improved General
+Amino Acid Replacement Matrix.”</span> <em>Molecular Biology and
+Evolution</em> 25 (7): 1307–20.
 </div>
 <div id="ref-Mathews2010" class="csl-entry">
 Mathews, S., M. D. Clements, and M. A. Beilstein. 2010. <span>“A
 Duplicate Gene Rooting of Seed Plants and the Phylogenetic Position of
 Flowering Plants.”</span> <em>Phil. Trans. R. Soc. B</em> 365: 383–95.
 </div>
+<div id="ref-VT" class="csl-entry">
+Müller, Tobias, and Martin Vingron. 2000. <span>“Modeling Amino Acid
+Replacement.”</span> <em>Journal of Computational Biology</em> 7 (6):
+761–76. <a href="https://doi.org/10.1089/10665270050514918" class="external-link">https://doi.org/10.1089/10665270050514918</a>.
+</div>
+<div id="ref-Nickle2007" class="csl-entry">
+Nickle, David C, Laura Heath, Mark A Jensen, Peter B Gilbert, James I
+Mullins, and Sergei L Kosakovsky Pond. 2007. <span>“HIV-Specific
+Probabilistic Models of Protein Evolution.”</span> <em>PloS One</em> 2
+(6): e503.
+</div>
+<div id="ref-MtZoa" class="csl-entry">
+Rota-Stabelli, Omar, Ziheng Yang, and Maximilian J. Telford. 2009.
+<span>“MtZoa: A General Mitochondrial Amino Acid Substitutions Model for
+Animal Evolutionary Studies.”</span> <em>Molecular Phylogenetics and
+Evolution</em> 52 (1): 268–72. https://doi.org/<a href="https://doi.org/10.1016/j.ympev.2009.01.011" class="external-link">https://doi.org/10.1016/j.ympev.2009.01.011</a>.
+</div>
 <div id="ref-Schliep2011" class="csl-entry">
 Schliep, Klaus Peter. 2011. <span>“Phangorn: Phylogenetic Analysis in
 <span>R</span>.”</span> <em>Bioinformatics</em> 27 (4): 592–93. <a href="https://doi.org/10.1093/bioinformatics/btq706" class="external-link">https://doi.org/10.1093/bioinformatics/btq706</a>.
+</div>
+<div id="ref-TN93" class="csl-entry">
+Tamura, Koichiro, and Masatoshi Nei. 1993. <span>“Estimation of the
+Number of Nucleotide Substitutions in the Control Region of
+Mitochondrial DNA in Humans and Chimpanzees.”</span> <em>Molecular
+Biology and Evolution</em> 10 (3): 512–26.
 </div>
 <div id="ref-Tavare1986" class="csl-entry">
 Tavaré, Simon. 1986. <span>“Some Probabilistic and Statistical Problems
@@ -857,6 +975,12 @@ Warnow, Tandy. 2012. <span>“Standard Maximum Likelihood Analyses of
 Alignments with Gaps Can Be Statistically Inconsistent.”</span> <em>PLOS
 Currents Tree of Life</em>.
 </div>
+<div id="ref-Whelan2001" class="csl-entry">
+Whelan, Simon, and Nick Goldman. 2001. <span>“A General Empirical Model
+of Protein Evolution Derived from Multiple Protein Families Using a
+Maximum-Likelihood Approach.”</span> <em>Molecular Biology and
+Evolution</em> 18 (5): 691–99.
+</div>
 <div id="ref-Yang2014" class="csl-entry">
 Yang, Ziheng. 2014. <em>Molecular Evolution: A Statistical
 Approach</em>. Oxford University Press.
@@ -865,6 +989,11 @@ Approach</em>. Oxford University Press.
 Yang, Ziheng, and Rasmus Nielsen. 1998. <span>“Synonymous and
 Nonsynonymous Rate Variation in Nuclear Genes of Mammals.”</span>
 <em>Journal of Molecular Evolution</em> 46 (4): 409–18. <a href="https://doi.org/10.1007/PL00006320" class="external-link">https://doi.org/10.1007/PL00006320</a>.
+</div>
+<div id="ref-SYM" class="csl-entry">
+Zharkikh, Andrey. 1994. <span>“Estimation of Evolutionary Distances
+Between Nucleotide Sequences.”</span> <em>Journal of Molecular
+Evolution</em> 39 (3): 315–29.
 </div>
 </div>
 </div>

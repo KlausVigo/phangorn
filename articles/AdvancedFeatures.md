@@ -193,11 +193,16 @@ Again for nucleotide data the most common models can be called directly
 in the `optim.pml` function (e.g. “JC69”, “HKY”, “GTR” to name a few).
 Table 2 lists all the available nucleotide models, which can estimated
 directly in `optim.pml`. For amino acids several transition matrices are
-available (“WAG”, “JTT”, “LG”, “Dayhoff”, “cpREV”, “mtmam”, “mtArt”,
-“MtZoa”, “mtREV24”, “VT”,“RtREV”, “HIVw”, “HIVb”, “FLU”, “Blosum62”,
-“Dayhoff_DCMut” and “JTT-DCMut”) or can be estimated with `optim.pml`.
-For example Mathews et al. (2010) used this function to estimate a
-phytochrome amino acid transition matrix.
+available (“WAG” (Whelan and Goldman 2001), “JTT” (Jones et al. 1992),
+“LG” (Le and Gascuel 2008), “Dayhoff” (Dayhoff et al. 1978), “cpREV”
+(Adachi et al. 2000), “mtmam” (Yang and Nielsen 1998), “mtArt” (Abascal
+et al. 2007), “MtZoa” (Rota-Stabelli et al. 2009), “mtREV24” (Adachi and
+Hasegawa 1996), “VT” (Müller and Vingron 2000),“RtREV”, “HIVw” (Nickle
+et al. 2007), “HIVb” (Nickle et al. 2007), “FLU” (Dang et al. 2010),
+“Blosum62”(Henikoff and Henikoff 1992), “Dayhoff_DCMut” (Kosiol and
+Goldman 2005) and “JTT-DCMut” (Kosiol and Goldman 2005)) or can be
+estimated with `optim.pml`. For example Mathews et al. (2010) used this
+function to estimate a phytochrome amino acid transition matrix.
 
 We will now show how to estimate a rate matrix with different transition
 ($`\alpha`$) and transversion ratio ($`\beta`$) and a fixed rate to the
@@ -262,31 +267,31 @@ e.g. for amino acids. Table 2 shows how parameters are optimized and the
 number of parameters to estimate. The elements of the vector subs
 correspond to $`\alpha, \dots, \eta`$ in equation (1)
 
-| model | optQ  | optBf | subs                    | df  |
-|-------|-------|-------|-------------------------|-----|
-| JC    | FALSE | FALSE | $`c(0, 0, 0, 0, 0, 0)`$ | 0   |
-| F81   | FALSE | TRUE  | $`c(0, 0, 0, 0, 0, 0)`$ | 3   |
-| K80   | TRUE  | FALSE | $`c(0, 1, 0, 0, 1, 0)`$ | 1   |
-| HKY   | TRUE  | TRUE  | $`c(0, 1, 0, 0, 1, 0)`$ | 4   |
-| TrNe  | TRUE  | FALSE | $`c(0, 1, 0, 0, 2, 0)`$ | 2   |
-| TrN   | TRUE  | TRUE  | $`c(0, 1, 0, 0, 2, 0)`$ | 5   |
-| TPM1  | TRUE  | FALSE | $`c(0, 1, 2, 2, 1, 0)`$ | 2   |
-| K81   | TRUE  | FALSE | $`c(0, 1, 2, 2, 1, 0)`$ | 2   |
-| TPM1u | TRUE  | TRUE  | $`c(0, 1, 2, 2, 1, 0)`$ | 5   |
-| TPM2  | TRUE  | FALSE | $`c(1, 2, 1, 0, 2, 0)`$ | 2   |
-| TPM2u | TRUE  | TRUE  | $`c(1, 2, 1, 0, 2, 0)`$ | 5   |
-| TPM3  | TRUE  | FALSE | $`c(1, 2, 0, 1, 2, 0)`$ | 2   |
-| TPM3u | TRUE  | TRUE  | $`c(1, 2, 0, 1, 2, 0)`$ | 5   |
-| TIM1e | TRUE  | FALSE | $`c(0, 1, 2, 2, 3, 0)`$ | 3   |
-| TIM1  | TRUE  | TRUE  | $`c(0, 1, 2, 2, 3, 0)`$ | 6   |
-| TIM2e | TRUE  | FALSE | $`c(1, 2, 1, 0, 3, 0)`$ | 3   |
-| TIM2  | TRUE  | TRUE  | $`c(1, 2, 1, 0, 3, 0)`$ | 6   |
-| TIM3e | TRUE  | FALSE | $`c(1, 2, 0, 1, 3, 0)`$ | 3   |
-| TIM3  | TRUE  | TRUE  | $`c(1, 2, 0, 1, 3, 0)`$ | 6   |
-| TVMe  | TRUE  | FALSE | $`c(1, 2, 3, 4, 2, 0)`$ | 4   |
-| TVM   | TRUE  | TRUE  | $`c(1, 2, 3, 4, 2, 0)`$ | 7   |
-| SYM   | TRUE  | FALSE | $`c(1, 2, 3, 4, 5, 0)`$ | 5   |
-| GTR   | TRUE  | TRUE  | $`c(1, 2, 3, 4, 5, 0)`$ | 8   |
+| model | optQ  | optBf | subs                    | df  | Reference               |
+|-------|-------|-------|-------------------------|-----|-------------------------|
+| JC    | FALSE | FALSE | $`c(0, 0, 0, 0, 0, 0)`$ | 0   | Jukes and Cantor (1969) |
+| F81   | FALSE | TRUE  | $`c(0, 0, 0, 0, 0, 0)`$ | 3   | Felsenstein (1981)      |
+| K80   | TRUE  | FALSE | $`c(0, 1, 0, 0, 1, 0)`$ | 1   | Kimura (1980)           |
+| HKY   | TRUE  | TRUE  | $`c(0, 1, 0, 0, 1, 0)`$ | 4   | Hasegawa et al. (1985)  |
+| TrNe  | TRUE  | FALSE | $`c(0, 1, 0, 0, 2, 0)`$ | 2   |                         |
+| TrN   | TRUE  | TRUE  | $`c(0, 1, 0, 0, 2, 0)`$ | 5   | Tamura and Nei (1993)   |
+| TPM1  | TRUE  | FALSE | $`c(0, 1, 2, 2, 1, 0)`$ | 2   |                         |
+| K81   | TRUE  | FALSE | $`c(0, 1, 2, 2, 1, 0)`$ | 2   |                         |
+| TPM1u | TRUE  | TRUE  | $`c(0, 1, 2, 2, 1, 0)`$ | 5   |                         |
+| TPM2  | TRUE  | FALSE | $`c(1, 2, 1, 0, 2, 0)`$ | 2   |                         |
+| TPM2u | TRUE  | TRUE  | $`c(1, 2, 1, 0, 2, 0)`$ | 5   |                         |
+| TPM3  | TRUE  | FALSE | $`c(1, 2, 0, 1, 2, 0)`$ | 2   |                         |
+| TPM3u | TRUE  | TRUE  | $`c(1, 2, 0, 1, 2, 0)`$ | 5   |                         |
+| TIM1e | TRUE  | FALSE | $`c(0, 1, 2, 2, 3, 0)`$ | 3   |                         |
+| TIM1  | TRUE  | TRUE  | $`c(0, 1, 2, 2, 3, 0)`$ | 6   |                         |
+| TIM2e | TRUE  | FALSE | $`c(1, 2, 1, 0, 3, 0)`$ | 3   |                         |
+| TIM2  | TRUE  | TRUE  | $`c(1, 2, 1, 0, 3, 0)`$ | 6   |                         |
+| TIM3e | TRUE  | FALSE | $`c(1, 2, 0, 1, 3, 0)`$ | 3   |                         |
+| TIM3  | TRUE  | TRUE  | $`c(1, 2, 0, 1, 3, 0)`$ | 6   |                         |
+| TVMe  | TRUE  | FALSE | $`c(1, 2, 3, 4, 2, 0)`$ | 4   |                         |
+| TVM   | TRUE  | TRUE  | $`c(1, 2, 3, 4, 2, 0)`$ | 7   |                         |
+| SYM   | TRUE  | FALSE | $`c(1, 2, 3, 4, 5, 0)`$ | 5   | Zharkikh (1994)         |
+| GTR   | TRUE  | TRUE  | $`c(1, 2, 3, 4, 5, 0)`$ | 8   | Tavaré (1986)           |
 
 Tab 2. DNA models available in phangorn. {.table}
 
@@ -393,7 +398,7 @@ cdn
 Currently the choice of site models is limited to the three models
 mentioned above and are no branch models implemented so far.
 
-We can identify sites under positive selection using the Na"ive
+We can identify sites under positive selection using the Na”ive
 empirical Bayes (NEB) method of Yang and Nielsen (1998):
 ``` math
 P(\omega|x_h) = \frac{P(X_h|\omega_i)p_i}{P(X_h)} =
@@ -516,22 +521,90 @@ M0_opt
 
 ## References
 
+Abascal, Federico, David Posada, and Rafael Zardoya. 2007. “MtArt: A New
+Model of Amino Acid Replacement for Arthropoda.” *Molecular Biology and
+Evolution* 24 (1): 1–5.
+
+Adachi, Jun, and Masami Hasegawa. 1996. “Model of Amino Acid
+Substitution in Proteins Encoded by Mitochondrial DNA.” *Journal of
+Molecular Evolution* 42 (4): 459–68.
+
+Adachi, Jun, Peter J Waddell, William Martin, and Masami Hasegawa. 2000.
+“Plastid Genome Phylogeny and a Model of Amino Acid Substitution for
+Proteins Encoded by Chloroplast DNA.” *Journal of Molecular Evolution*
+50 (4): 348–58.
+
 Bielawski, Joseph P., and Ziheng Yang. 2005. “Maximum Likelihood Methods
 for Detecting Adaptive Protein Evolution.” In *Statistical Methods in
 Molecular Evolution*. Springer New York.
 <https://doi.org/10.1007/0-387-27733-1_5>.
 
+Dang, Cuong Cao, Quang Si Le, Olivier Gascuel, and Vinh Sy Le. 2010.
+“FLU, an Amino Acid Substitution Model for Influenza Proteins.” *BMC
+Evolutionary Biology* 10 (1): 99.
+
+Dayhoff, Margaret, R Schwartz, and B Orcutt. 1978. “A Model of
+Evolutionary Change in Proteins.” *Atlas of Protein Sequence and
+Structure* 5: 345–52.
+
+Felsenstein, Joseph. 1981. “Evolutionary Trees from DNA Sequences: A
+Maxumum Likelihood Approach.” *Journal of Molecular Evolution* 17:
+368–76.
+
+Hasegawa, Masami, Hirohisa Kishino, and Taka-aki Yano. 1985. “Dating of
+the human-ape splitting by a molecular clock of mitochondrial DNA.”
+*Journal of Molecular Evolution* 22 (2): 160–74.
+<https://doi.org/10.1007/BF02101694>.
+
+Henikoff, Steven, and Jorja G Henikoff. 1992. “Amino Acid Substitution
+Matrices from Protein Blocks.” *Proceedings of the National Academy of
+Sciences* 89 (22): 10915–19.
+
+Jones, David T, William R Taylor, and Janet M Thornton. 1992. “The Rapid
+Generation of Mutation Data Matrices from Protein Sequences.”
+*Bioinformatics* 8 (3): 275–82.
+
 Jukes, Thomas H., and Charles R. Cantor. 1969. “{CHAPTER} 24 - Evolution
 of Protein Molecules.” In *Mammalian Protein Metabolism*, edited by H.
 N. Munro. Academic Press.
+
+Kimura, Motoo. 1980. “A Simple Method for Estimating Evolutionary Rates
+of Base Substitutions Through Comparative Studies of Nucleotide
+Sequences.” *Journal of Molecular Evolution* 16 (2): 111–20.
+
+Kosiol, Carolin, and Nick Goldman. 2005. “Different Versions of the
+Dayhoff Rate Matrix.” *Molecular Biology and Evolution* 22 (2): 193–99.
+<https://doi.org/10.1093/molbev/msi005>.
+
+Le, Si Quang, and Olivier Gascuel. 2008. “An Improved General Amino Acid
+Replacement Matrix.” *Molecular Biology and Evolution* 25 (7): 1307–20.
 
 Mathews, S., M. D. Clements, and M. A. Beilstein. 2010. “A Duplicate
 Gene Rooting of Seed Plants and the Phylogenetic Position of Flowering
 Plants.” *Phil. Trans. R. Soc. B* 365: 383–95.
 
+Müller, Tobias, and Martin Vingron. 2000. “Modeling Amino Acid
+Replacement.” *Journal of Computational Biology* 7 (6): 761–76.
+<https://doi.org/10.1089/10665270050514918>.
+
+Nickle, David C, Laura Heath, Mark A Jensen, Peter B Gilbert, James I
+Mullins, and Sergei L Kosakovsky Pond. 2007. “HIV-Specific Probabilistic
+Models of Protein Evolution.” *PloS One* 2 (6): e503.
+
+Rota-Stabelli, Omar, Ziheng Yang, and Maximilian J. Telford. 2009.
+“MtZoa: A General Mitochondrial Amino Acid Substitutions Model for
+Animal Evolutionary Studies.” *Molecular Phylogenetics and Evolution* 52
+(1): 268–72.
+https://doi.org/<https://doi.org/10.1016/j.ympev.2009.01.011>.
+
 Schliep, Klaus Peter. 2011. “Phangorn: Phylogenetic Analysis in R.”
 *Bioinformatics* 27 (4): 592–93.
 <https://doi.org/10.1093/bioinformatics/btq706>.
+
+Tamura, Koichiro, and Masatoshi Nei. 1993. “Estimation of the Number of
+Nucleotide Substitutions in the Control Region of Mitochondrial DNA in
+Humans and Chimpanzees.” *Molecular Biology and Evolution* 10 (3):
+512–26.
 
 Tavaré, Simon. 1986. “Some Probabilistic and Statistical Problems in the
 Analysis of DNA Sequences.” *Lectures on Mathematics in the Life
@@ -541,9 +614,17 @@ Warnow, Tandy. 2012. “Standard Maximum Likelihood Analyses of Alignments
 with Gaps Can Be Statistically Inconsistent.” *PLOS Currents Tree of
 Life*.
 
+Whelan, Simon, and Nick Goldman. 2001. “A General Empirical Model of
+Protein Evolution Derived from Multiple Protein Families Using a
+Maximum-Likelihood Approach.” *Molecular Biology and Evolution* 18 (5):
+691–99.
+
 Yang, Ziheng. 2014. *Molecular Evolution: A Statistical Approach*.
 Oxford University Press.
 
 Yang, Ziheng, and Rasmus Nielsen. 1998. “Synonymous and Nonsynonymous
 Rate Variation in Nuclear Genes of Mammals.” *Journal of Molecular
 Evolution* 46 (4): 409–18. <https://doi.org/10.1007/PL00006320>.
+
+Zharkikh, Andrey. 1994. “Estimation of Evolutionary Distances Between
+Nucleotide Sequences.” *Journal of Molecular Evolution* 39 (3): 315–29.
