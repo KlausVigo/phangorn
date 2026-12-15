@@ -438,7 +438,6 @@ write.modelTest <- function(x, file="modelTest", digits=10){
 #}
 
 #summary.modelTest <- function(object, max.print=10, sort#="BIC", plot=TRUE, ...){
-#  browser()
 #  tmp <- object[order(object[, sort]),
 #                c("Model", "df", "logLik", "AIC", "AICc", #"BIC", "TL")]
 #  print(tmp, row.names="Model")
